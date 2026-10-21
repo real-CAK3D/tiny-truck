@@ -146,7 +146,7 @@ export default [
     {
         title: 'CAK3D Crawler',
         titleSmall: [ 'CAK3D', 'Crawler' ],
-        url: 'https://cak3d-crawler.vercel.app',
+        url: 'https://arachnotes-web.vercel.app',
         attributes:
         {
             role: 'developer',
