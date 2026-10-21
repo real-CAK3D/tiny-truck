@@ -4,6 +4,7 @@ import { color, float, Fn, luminance, max, mix, positionGeometry, step, texture,
 import gsap from 'gsap'
 import { clamp } from 'three/src/math/MathUtils.js'
 import { Area } from './Area.js'
+import careerData from '../../../data/career.js'
 
 export class CareerArea extends Area
 {
@@ -21,9 +22,102 @@ export class CareerArea extends Area
         }
 
         this.setSounds()
+        this.setLayout()
         this.setLines()
         this.setYears()
         this.setAchievement()
+    }
+
+    /**
+     * Lays the stones out from sources/data/career.js (CAK3D's experience)
+     * instead of the dated timeline baked in areas.glb: one stone per entry,
+     * sorted by years, each sliding along a track as long as its years.
+     * The year counter is hidden since the entries are durations, not dates.
+     */
+    setLayout()
+    {
+        const templates = this.references.items.get('line')
+        const firstOrigin = templates.reduce((max, group) => Math.max(max, group.position.z), - Infinity)
+        const lanes = [ ...new Set(templates.map((group) => Math.round(group.position.x * 100) / 100)) ].sort((a, b) => b - a)
+        const groundY = templates[0].position.y
+        const parent = templates[0].parent
+
+        // Label anchor (left edge) taken from the first template, labels are 200px per unit
+        const templateText = templates[0].children[0].children.find(child => child.name.startsWith('careerText'))
+        const textAxis = new THREE.Vector3(1, 0, 0).applyQuaternion(templateText.quaternion)
+        const textAnchor = templateText.position.clone().addScaledVector(textAxis, - templateText.scale.x)
+
+        // Old ground tracks and year counter (positions are already in world space, see Area.setObjects)
+        for(const name of [ 'Plane018', 'Plane022', 'Plane035', 'Plane048', 'Plane049' ])
+        {
+            const object = this.objects.items.find((object) => object.visual?.object3D.name === name)
+            if(object)
+                object.visual.object3D.removeFromParent()
+        }
+        this.references.items.get('year')[0].removeFromParent()
+
+        const step = 2
+        const unitsPerYear = 0.27
+        const groups = []
+
+        careerData.forEach((career, index) =>
+        {
+            const group = index < templates.length ? templates[index] : templates[0].clone(true)
+
+            if(!group.parent)
+                parent.add(group)
+
+            group.position.set(lanes[index % lanes.length], groundY, firstOrigin - index * step)
+            group.userData.size = career.years * unitsPerYear
+            group.userData.hasEnd = true
+            group.userData.color = career.color
+            group.userData.texture = career.texture
+
+            const text = group.children[0].children.find(child => child.name.startsWith('careerText'))
+            text.scale.x = career.width / 200
+            text.scale.z = 60 / 200
+            text.position.copy(textAnchor).addScaledVector(textAxis, text.scale.x)
+
+            groups.push(group)
+        })
+
+        for(const group of templates.slice(careerData.length))
+            group.removeFromParent()
+
+        this.references.items.set('line', groups)
+
+        // Ground tracks
+        const colors = {
+            blue: new THREE.Color('#5390ff'),
+            orange: new THREE.Color('#ff8039'),
+            purple: new THREE.Color('#b65fff'),
+            green: new THREE.Color('#a2ffab')
+        }
+
+        for(const group of groups)
+        {
+            const trackColor = colors[group.userData.color].clone()
+            trackColor.multiplyScalar(1.7 / (trackColor.r * 0.2126 + trackColor.g * 0.7152 + trackColor.b * 0.0722))
+            const material = new THREE.MeshBasicNodeMaterial({ color: trackColor })
+
+            const length = group.userData.size
+            const track = new THREE.Mesh(new THREE.PlaneGeometry(0.08, length), material)
+            track.rotation.x = - Math.PI * 0.5
+            track.position.set(group.position.x, groundY + 0.02, group.position.z - length * 0.5)
+
+            const markerGeometry = new THREE.RingGeometry(0.17, 0.25, 4, 1, Math.PI * 0.25)
+            const start = new THREE.Mesh(markerGeometry, material)
+            start.rotation.x = - Math.PI * 0.5
+            start.position.set(group.position.x, groundY + 0.025, group.position.z)
+            const end = start.clone()
+            end.position.z -= length
+
+            for(const mesh of [ track, start, end ])
+            {
+                this.game.scene.add(mesh)
+                this.objects.hideable.push(mesh)
+            }
+        }
     }
 
     setSounds()
