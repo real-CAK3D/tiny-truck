@@ -1,5 +1,9 @@
-// CAK3D's projects (source: real-cak3d.github.io and github.com/real-CAK3D)
+// CAK3D's projects with a live site (source: real-cak3d.github.io and the app hub, cak3dcreations.vercel.app)
+// Links go to the live site or the project's hub page, never to source repos.
+// Optional `urlLabel` replaces the URL shown on the board (long URLs get cut off).
 // Images live in static/projects/images (PNG source + KTX2 encoded with scripts/encode-ktx.mjs)
+const hub = (slug) => `https://cak3dcreations.vercel.app/app.html?id=${slug}`
+
 export default [
     {
         title: 'real-cak3d.github.io',
@@ -19,8 +23,195 @@ export default [
         ]
     },
     {
-        title: 'CAK3D Creations',
-        titleSmall: [ 'CAK3D', 'Creations' ],
+        title: 'CAK3D Creations Hub',
+        titleSmall: [ 'CAK3D', 'Hub' ],
+        url: 'https://cak3dcreations.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel',
+            with: 'ESP32'
+        },
+        distinctions: [],
+        images:
+        [
+            'cak3d-hub-1.ktx',
+        ]
+    },
+    {
+        title: 'Platform of Things',
+        titleSmall: [ 'Platform', 'of Things' ],
+        url: 'https://real-cak3d.github.io/platform-of-things/',
+        attributes:
+        {
+            role: 'developer',
+            at: 'GitHub Pages',
+        },
+        distinctions: [],
+        images:
+        [
+            'platform-of-things-1.ktx',
+        ]
+    },
+    {
+        title: '3D PC',
+        titleSmall: [ '3D PC' ],
+        url: 'https://cak3d-pc.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel',
+        },
+        distinctions: [],
+        images:
+        [
+            '3d-pc-1.ktx',
+        ]
+    },
+    {
+        title: 'CAK3Dmap',
+        titleSmall: [ 'CAK3Dmap' ],
+        url: 'https://cak3dmap.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel'
+        },
+        distinctions: [],
+        images:
+        [
+            'cak3dmap-1.ktx',
+        ]
+    },
+    {
+        title: 'Hu-Motian',
+        titleSmall: [ 'Hu-Motian' ],
+        url: 'https://hu-motian.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel',
+            with: 'ESP32'
+        },
+        distinctions: [],
+        images:
+        [
+            'hu-motian-1.ktx',
+        ]
+    },
+    {
+        title: 'Arachnotes',
+        titleSmall: [ 'Arachnotes' ],
+        url: 'https://arachnotes-web.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel',
+            with: 'Android'
+        },
+        distinctions: [],
+        images:
+        [
+            'arachnotes-1.ktx',
+        ]
+    },
+    {
+        title: 'Shelf & Stock',
+        titleSmall: [ 'Shelf', '& Stock' ],
+        url: 'https://shelfandstock.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel',
+            with: 'Android'
+        },
+        distinctions: [],
+        images:
+        [
+            'shelf-stock-1.ktx',
+        ]
+    },
+    {
+        title: 'Home Inventory',
+        titleSmall: [ 'Home', 'Inventory' ],
+        url: 'https://home-inventory-37.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel',
+            with: 'Android'
+        },
+        distinctions: [],
+        images:
+        [
+            'home-inventory-1.ktx',
+        ]
+    },
+    {
+        title: 'ZeeT Chat',
+        titleSmall: [ 'ZeeT', 'Chat' ],
+        url: 'https://zeetchat.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel'
+        },
+        distinctions: [],
+        images:
+        [
+            'zeet-chat-1.ktx',
+        ]
+    },
+    {
+        title: 'NostalgiaVue',
+        titleSmall: [ 'Nostalgia', 'Vue' ],
+        url: 'https://nostalgiavue.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel',
+            with: 'Windows'
+        },
+        distinctions: [],
+        images:
+        [
+            'nostalgiavue-1.ktx',
+        ]
+    },
+    {
+        title: 'CAK3Dhole',
+        titleSmall: [ 'CAK3Dhole' ],
+        url: 'https://cak3dhole.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel',
+            with: 'Desktop'
+        },
+        distinctions: [],
+        images:
+        [
+            'cak3dhole-1.ktx',
+        ]
+    },
+    {
+        title: 'theZen',
+        titleSmall: [ 'theZen' ],
+        url: 'https://thezen.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel',
+        },
+        distinctions: [],
+        images:
+        [
+            'thezen-1.ktx',
+        ]
+    },
+    {
+        title: 'CAK3D Creations Shop',
+        titleSmall: [ 'CAK3D', 'Shop' ],
         url: 'https://cak3d-creations.vercel.app',
         attributes:
         {
@@ -38,11 +229,11 @@ export default [
     {
         title: 'CAK3DBot',
         titleSmall: [ 'CAK3DBot' ],
-        url: 'https://github.com/real-CAK3D/CAK3DBot',
+        url: 'https://discord.gg/6NFd2cx9KU',
         attributes:
         {
             role: 'developer',
-            at: 'Discord'
+            at: 'Discord',
         },
         distinctions: [],
         images:
@@ -70,6 +261,7 @@ export default [
         title: 'DayZ Nitrado Servers',
         titleSmall: [ 'DayZ', 'Servers' ],
         url: 'https://server.nitrado.net/eng/donations/donate2/5301837/0',
+        urlLabel: 'server.nitrado.net',
         attributes:
         {
             role: 'server builder',
@@ -79,6 +271,22 @@ export default [
         images:
         [
             'nitrado-1.ktx',
+        ]
+    },
+    {
+        title: 'Sullivan Connect',
+        titleSmall: [ 'Sullivan', 'Connect' ],
+        url: hub('sullivan-connect-app'),
+        urlLabel: 'cak3dcreations.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            with: 'Android'
+        },
+        distinctions: [],
+        images:
+        [
+            'sullivan-connect-1.ktx',
         ]
     },
     {
@@ -112,50 +320,6 @@ export default [
         [
             'mypetid-1.ktx',
             'mypetid-2.ktx',
-        ]
-    },
-    {
-        title: 'Sullivan Connect',
-        titleSmall: [ 'Sullivan', 'Connect' ],
-        url: 'https://github.com/real-CAK3D/SullivanConnect-App',
-        attributes:
-        {
-            role: 'developer'
-        },
-        distinctions: [],
-        images:
-        [
-            'sullivan-connect-1.ktx',
-        ]
-    },
-    {
-        title: 'Home Inventory',
-        titleSmall: [ 'Home', 'Inventory' ],
-        url: 'https://home-inventory-37.vercel.app',
-        attributes:
-        {
-            role: 'developer',
-            at: 'Vercel'
-        },
-        distinctions: [],
-        images:
-        [
-            'home-inventory-1.ktx',
-        ]
-    },
-    {
-        title: 'CAK3D Crawler',
-        titleSmall: [ 'CAK3D', 'Crawler' ],
-        url: 'https://arachnotes-web.vercel.app',
-        attributes:
-        {
-            role: 'developer',
-            at: 'Vercel'
-        },
-        distinctions: [],
-        images:
-        [
-            'cak3d-crawler-1.ktx',
         ]
     },
 ]

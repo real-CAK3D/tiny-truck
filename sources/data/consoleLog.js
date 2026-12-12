@@ -18,13 +18,24 @@ const text = `
 ╔═ Intro ═══════════════╗
 ║ Thanks for stopping by CAK3D_Creations, you sneaky developer!
 ║ I go by ꧁ᙅᗣҜӠᙃ꧂ (CAK3D): I code custom Discord bots and tweak DayZ servers.
+║ I also build web apps, Android apps and ESP32 / Raspberry Pi firmware.
+╚═══════════════════════╝
+
+╔═ Stack ═══════════════╗
+║ Languages ⇒ JavaScript, TypeScript, Python, HTML/CSS, C++, C, Kotlin, Shell, PowerShell, SQL, Java, GLSL
+║ Tools     ⇒ Node.js, Discord.js, React, Vite, Three.js, Electron, Arduino / ESP-IDF / PlatformIO, Unity, Unreal, Blender
+║ Platforms ⇒ Web / PWA, Android, Windows, macOS, Linux, Raspberry Pi, ESP32, Discord
+║ Services  ⇒ Vercel, GitHub Pages, GitHub Releases, Supabase, Tailscale, Nitrado
 ╚═══════════════════════╝
 
 ╔═ Socials ═══════════════╗
 ║ Website        ⇒ https://real-cak3d.github.io/
+║ App hub        ⇒ https://cak3dcreations.vercel.app
+║ Flasher        ⇒ https://cak3dcreations.vercel.app/flash.html
+║ 3D worlds      ⇒ https://real-cak3d.github.io/platform-of-things/ , https://cak3d-pc.vercel.app
 ║ GitHub         ⇒ https://github.com/real-CAK3D
 ║ Discord        ⇒ https://discord.gg/mahQZmTZxJ
-║ X              ⇒ http://x.com/_CAK3D_
+║ X              ⇒ https://x.com/_CAK3D_
 ║ Instagram      ⇒ http://www.instagram.com/real_cak3d
 ║ Youtube        ⇒ https://youtube.com/@real_cak3d
 ║ Twitch         ⇒ https://www.twitch.tv/real_cak3d
