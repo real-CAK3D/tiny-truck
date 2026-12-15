@@ -163,6 +163,22 @@ export default [
         ]
     },
     {
+        title: 'CAK3D360',
+        titleSmall: [ 'CAK3D360' ],
+        url: 'https://cak3d360.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel',
+            with: 'Android'
+        },
+        distinctions: [],
+        images:
+        [
+            'cak3d360-1.ktx',
+        ]
+    },
+    {
         title: 'NostalgiaVue',
         titleSmall: [ 'Nostalgia', 'Vue' ],
         url: 'https://nostalgiavue.vercel.app',
@@ -176,6 +192,21 @@ export default [
         images:
         [
             'nostalgiavue-1.ktx',
+        ]
+    },
+    {
+        title: 'CAK3D Build',
+        titleSmall: [ 'CAK3D', 'Build' ],
+        url: 'https://cak3dbuild.vercel.app',
+        attributes:
+        {
+            role: 'developer',
+            at: 'Vercel'
+        },
+        distinctions: [],
+        images:
+        [
+            'cak3d-build-1.ktx',
         ]
     },
     {

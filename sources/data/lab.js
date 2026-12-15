@@ -20,6 +20,7 @@ export default [
     entry('GTA-Watch', hub('gta-watch'), 'gta-watch'),
     entry('TorqueClock', hub('torqueclock'), 'torqueclock'),
     entry('Cell-u-Lure', hub('cell-u-lure'), 'cell-u-lure'),
+    entry('AlarmMEing', hub('alarmmeing'), 'alarmmeing'),
     entry('Sullivan Connect Bot', hub('sullivan-connect'), 'sullivan-connect-bot'),
     entry('Onstell', hub('onstell'), 'onstell'),
 
