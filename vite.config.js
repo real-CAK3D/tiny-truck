@@ -19,7 +19,8 @@ export default {
     {
         outDir: '../dist', // Output in the dist/ folder
         emptyOutDir: true, // Empty the folder first
-        sourcemap: false // Add sourcemap
+        sourcemap: false, // Add sourcemap
+        target: 'es2022' // Newer packages need it; works in browsers from 2021 on
     },
     plugins:
     [
